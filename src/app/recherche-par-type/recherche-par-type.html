@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <label>Types </label>
+    <select
+      class="form-control form-control-lg"
+      id="idType"
+      name="idType"
+      [(ngModel)]="IdType"
+      (change)="onChange()"
+    >
+      @for (cat of types; track cat.idType) {
+      <option [value]="cat.idType">{{ cat.nomType }}</option>
+      }
+    </select>
+  </div>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table>
+        @if(voyages.length>0){
+        <tr>
+          <th>N:</th>
+          <th>Id</th>
+          <th>Nom</th>
+          <th>Lieu</th>
+          <th>Date de l'Événement</th>
+          <th>Organisateur</th>
+          <th>Genre</th>
+        </tr>
+        } @for (voyage of voyages; track voyage.idvoyage ;let index=$index) {
+        <tbody>
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ voyage.idvoyage }}</td>
+            <td>{{ voyage.destination }}</td>
+            <td>{{ voyage.prix }}</td>
+            <td>{{ voyage.dateDepart | date : 'dd/MM/yyyy' }}</td>
+            <td>{{ voyage.dateRetour | date : 'dd/MM/yyyy' }}</td>
+
+            <td><a class="btn btn-danger" (click)="supprimervoyage(voyage)">Supprimer</a></td>
+            <td>
+              <a class="btn btn-success" [routerLink]="['/updatevoyage', voyage.idvoyage]"
+                >Modifier</a
+              >
+            </td>
+          </tr>
+        </tbody>
+        } @empty {
+        <h1>Aucun voyage trouvé !</h1>
+        }
+      </table>
+    </div>
+  </div>
+</div>

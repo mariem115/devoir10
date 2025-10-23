@@ -1,0 +1,40 @@
+<div class="container">
+  <form class="form-inline">
+    <div class="form-group mx-sm-3 mb-2 mt-2">
+      <label>Déstination en tapant</label>
+      <input [(ngModel)]="searchTerm" name="searchTerm" class="form-control" />
+    </div>
+  </form>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table>
+        @if(voyages.length>0){
+        <tr>
+          <th>Id</th>
+          <th>Déstination</th>
+          <th>Prix</th>
+          <th>Date Départ</th>
+          <th>Date Retour</th>
+          <th>Type</th>
+        </tr>
+        } @for (voyage of voyages | searchFilter: searchTerm; track voyage.idvoyage ;let
+        index=$index) {
+        <tbody>
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ voyage.idvoyage }}</td>
+            <td>{{ voyage.destination }}</td>
+            <td>{{ voyage.prix }}</td>
+            <td>{{ voyage.dateDepart | date : 'dd/MM/yyyy' }}</td>
+            <td>{{ voyage.dateRetour | date : 'dd/MM/yyyy' }}</td>
+            <td>{{ voyage.Type.nomType }}</td>
+          </tr>
+        </tbody>
+        } @empty {
+        <h1>Aucun voyage trouvé !</h1>
+        }
+      </table>
+    </div>
+  </div>
+</div>

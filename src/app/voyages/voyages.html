@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <tr>
+          <th>Id</th>
+          <th>Déstination</th>
+          <th>Prix</th>
+          <th>Date Départ</th>
+          <th>Date Retour</th>
+          <th>Type</th>
+        </tr>
+        @for (voyage of voyages; track voyage.idvoyage) {
+
+        <tbody>
+          <tr>
+            <td>{{ voyage.idvoyage }}</td>
+            <td>{{ voyage.destination }}</td>
+            <td>{{ voyage.prix }}</td>
+            <td>{{ voyage.dateDepart | date : 'dd/MM/yyyy' }}</td>
+            <td>{{ voyage.dateRetour | date : 'dd/MM/yyyy' }}</td>
+
+            @if(voyage.type){
+            <td>{{ voyage.type.nomType }}</td>
+            } @else {
+            <td>'PAS DE TYPE'</td>
+            }
+
+            <td><a class="btn btn-danger" (click)="supprimervoyage(voyage)">Supprimer</a></td>
+            <td>
+              <a class="btn btn-success" [routerLink]="['/updatevoyage', voyage.idvoyage]"
+                >Modifier</a
+              >
+            </td>
+          </tr>
+        </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</div>

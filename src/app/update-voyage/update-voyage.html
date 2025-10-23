@@ -1,0 +1,57 @@
+<div class="container">
+    <div>
+      <h2>Modifier Voyage :</h2>             
+    </div>
+         <form >         
+             <div  class="col-sm-2 col-md-2 col-lg-2">
+               <label >ID  Voyage</label>
+               <input  readonly  type="text"  [(ngModel)]="currentvoyage.idvoyage"  
+                   name="idvoyage" class="form-control">
+              </div>
+         
+             <div class="col-sm-4 col-md-4 col-lg-4" >
+               <label >Déstination</label>
+               <input  type="text"[(ngModel)]= "currentvoyage.destination"  
+                   name="destination" class="form-control">
+             </div>
+
+             <div class="col-sm-2 col-md-2 col-lg-2">
+               <label >Prix </label>
+           <input type="number"   [(ngModel)]= "currentvoyage.prix"  
+                   name="prix" class="form-control">
+             </div>
+
+             <div class="col-sm-4 col-md-4 col-lg-4">
+                 <label >Date Départ</label>
+                <input  type="date"  [ngModel]="currentvoyage.dateDepart | date: 'yyyy-MM-dd'" 
+                   (ngModelChange)=" currentvoyage.dateDepart= $event"   name="dateDepart" class="form-control">
+             </div>
+                <div class="col-sm-4 col-md-4 col-lg-4">
+                    <label >Date Retour</label>
+                    <input  type="date"  [ngModel]="currentvoyage.dateRetour | date: 'yyyy-MM-dd'" 
+                    (ngModelChange)=" currentvoyage.dateRetour= $event"   name="dateRetour" class="form-control">
+                </div>
+
+             <div class="col-sm-4 col-md-4 col-lg-4">
+              <label>Type</label>
+              <select class="form-control form-control-lg" id="idType" name="idType" [(ngModel)]="updatedTypeId">
+                @for(type of types; track type.idType)
+                {
+                  <option  [value]="type.idType">  {{type.nomType}} </option>
+                 }
+             </select>
+
+              <!-- <select class="form-control form-control-lg" id="idCat" name="idCat"   
+                    [(ngModel)]="updatedCatId">        
+                      <option *ngFor="let cat of categories" [value]="cat.idCat" >   
+                                   {{cat.nomCat}}
+                      </option>
+               </select>    -->                  
+             </div>
+        
+             
+              <div class="mt-2">
+<button type="submit"  (click)="updatevoyage()" class="btn btn-success">Modifer</button>
+              </div>  
+         </form>
+</div>       
