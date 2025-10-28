@@ -103,4 +103,20 @@ export class VoyagesService {
     });
     return this.voyagesRecherche;
   }
+
+  rechercherParDestination(destination: string): voyage[] {
+    this.voyagesRecherche = [];
+    this.voyages.forEach((cur, index) => {
+      if (cur.destination && cur.destination === destination) {
+        this.voyagesRecherche.push(cur);
+      }
+    });
+    return this.voyagesRecherche;
+  }
+
+  listeDestinations(): string[] {
+    return [
+      ...new Set(this.voyages.map((v) => v.destination).filter((d) => d !== undefined)),
+    ] as string[];
+  }
 }

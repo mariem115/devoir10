@@ -22,8 +22,8 @@ export class RechercheParType implements OnInit {
     this.voyages = [];
   }
   onChange() {
-    console.log('this.IdType');
-    this.voyages = this.voyagesService.rechercherParType(this.IdType);
+    console.log('IdType selected:', this.IdType);
+    this.voyages = this.voyagesService.rechercherParType(Number(this.IdType));
   }
   supprimervoyage(v: voyage) {
     //console.log(p);

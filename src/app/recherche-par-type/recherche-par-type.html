@@ -1,6 +1,6 @@
 <div class="container">
   <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
-    <label>Types </label>
+    <label for="idType">Types </label>
     <select
       class="form-control form-control-lg"
       id="idType"
@@ -8,6 +8,7 @@
       [(ngModel)]="IdType"
       (change)="onChange()"
     >
+      <option value="" disabled selected>Sélectionner un type</option>
       @for (cat of types; track cat.idType) {
       <option [value]="cat.idType">{{ cat.nomType }}</option>
       }
@@ -18,13 +19,14 @@
       <table>
         @if(voyages.length>0){
         <tr>
-          <th>N:</th>
-          <th>Id</th>
-          <th>Nom</th>
-          <th>Lieu</th>
-          <th>Date de l'Événement</th>
-          <th>Organisateur</th>
-          <th>Genre</th>
+          <th>N°</th>
+          <th>ID</th>
+          <th>Déstination</th>
+          <th>Prix</th>
+          <th>Date Départ</th>
+          <th>Date Retour</th>
+          <th>Supprimer</th>
+          <th>Modifier</th>
         </tr>
         } @for (voyage of voyages; track voyage.idvoyage ;let index=$index) {
         <tbody>
@@ -38,7 +40,10 @@
 
             <td><a class="btn btn-danger" (click)="supprimervoyage(voyage)">Supprimer</a></td>
             <td>
-              <a class="btn btn-success" [routerLink]="['/updatevoyage', voyage.idvoyage]"
+              <a
+                class="btn btn-success"
+                [routerLink]="['/updatevoyage', voyage.idvoyage]"
+                [queryParams]="{ returnUrl: '/rechercheParType' }"
                 >Modifier</a
               >
             </td>

@@ -1,25 +1,35 @@
 <div class="container">
-  <form class="form-inline">
-    <div class="form-group mx-sm-3 mb-2 mt-2">
-      <label>Déstination en tapant</label>
-      <input [(ngModel)]="searchTerm" name="searchTerm" class="form-control" />
-    </div>
-  </form>
-
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <label for="destination">Destinations </label>
+    <select
+      class="form-control form-control-lg"
+      id="destination"
+      name="destination"
+      [(ngModel)]="selectedDestination"
+      (change)="onChange()"
+    >
+      <option value="" disabled selected>Sélectionner une destination</option>
+      @for (dest of destinations; track dest) {
+      <option [value]="dest">{{ dest }}</option>
+      }
+    </select>
+  </div>
   <div class="card shadow mb-4">
     <div class="card-body">
       <table>
         @if(voyages.length>0){
         <tr>
-          <th>Id</th>
+          <th>N°</th>
+          <th>ID</th>
           <th>Déstination</th>
           <th>Prix</th>
           <th>Date Départ</th>
           <th>Date Retour</th>
           <th>Type</th>
+          <th>Supprimer</th>
+          <th>Modifier</th>
         </tr>
-        } @for (voyage of voyages | searchFilter: searchTerm; track voyage.idvoyage ;let
-        index=$index) {
+        } @for (voyage of voyages; track voyage.idvoyage ;let index=$index) {
         <tbody>
           <tr>
             <td>{{ $index + 1 }}</td>
@@ -28,7 +38,17 @@
             <td>{{ voyage.prix }}</td>
             <td>{{ voyage.dateDepart | date : 'dd/MM/yyyy' }}</td>
             <td>{{ voyage.dateRetour | date : 'dd/MM/yyyy' }}</td>
-            <td>{{ voyage.Type.nomType }}</td>
+            <td>{{ voyage.type.nomType }}</td>
+
+            <td><a class="btn btn-danger" (click)="supprimervoyage(voyage)">Supprimer</a></td>
+            <td>
+              <a
+                class="btn btn-success"
+                [routerLink]="['/updatevoyage', voyage.idvoyage]"
+                [queryParams]="{ returnUrl: '/rechercheParDestination' }"
+                >Modifier</a
+              >
+            </td>
           </tr>
         </tbody>
         } @empty {

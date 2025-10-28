@@ -15,7 +15,7 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="/Voyages">Home</a>
+          <a class="nav-link active" aria-current="page" routerLink="/voyages">Home</a>
         </li>
         <li class="nav-item dropdown">
           <a
@@ -32,6 +32,11 @@
             <li><a class="dropdown-item" routerLink="/add-voyage">Ajouter</a></li>
             <li><a class="dropdown-item" routerLink="/voyages">Lister</a></li>
             <li><a class="dropdown-item" routerLink="/rechercheParType">Recherche Par Type</a></li>
+            <li>
+              <a class="dropdown-item" routerLink="/rechercheParDestination"
+                >Recherche Par Destination</a
+              >
+            </li>
           </ul>
         </li>
       </ul>
@@ -48,7 +53,7 @@
             [username]
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="#">Login</a></li>
+            <li><a class="dropdown-item" routerLink="/login">Login</a></li>
             <li><a class="dropdown-item" href="#">Logout</a></li>
             <li><a class="dropdown-item" href="#">Profile</a></li>
           </ul>
