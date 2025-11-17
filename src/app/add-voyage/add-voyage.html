@@ -6,11 +6,14 @@
       <div class="col-sm-2 col-md-2 col-lg-2">
         <label for="idvoyage">ID Voyage</label>
         <input
-          type="text"
+          type="number"
           id="idvoyage"
           name="idvoyage"
           [(ngModel)]="newvoyage.idvoyage"
           class="form-control"
+          placeholder="ID du voyage"
+          min="1"
+          max="9999"
           required
         />
       </div>
@@ -23,6 +26,11 @@
           name="destination"
           [(ngModel)]="newvoyage.destination"
           class="form-control"
+          placeholder="Entrez la destination"
+          minlength="3"
+          maxlength="50"
+          pattern="[A-Za-zÀ-ÿ\s,.-]+"
+          title="La destination doit contenir uniquement des lettres, espaces, virgules, points et tirets"
           required
         />
       </div>
@@ -35,6 +43,11 @@
           name="prix"
           [(ngModel)]="newvoyage.prix"
           class="form-control"
+          placeholder="Prix en €"
+          min="1"
+          max="50000"
+          step="0.01"
+          title="Le prix doit être entre 1€ et 50,000€"
           required
         />
       </div>
@@ -47,6 +60,7 @@
           name="dateDepart"
           [(ngModel)]="newvoyage.dateDepart"
           class="form-control"
+          placeholder="Date de départ"
           required
         />
       </div>
@@ -58,17 +72,36 @@
           name="dateRetour"
           [(ngModel)]="newvoyage.dateRetour"
           class="form-control"
+          placeholder="Date de retour"
+          required
+        />
+      </div>
+
+      <div class="col-sm-4 col-md-4 col-lg-4">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="newvoyage.email"
+          class="form-control"
+          placeholder="Entrez votre email"
+          pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+          title="Veuillez entrer une adresse email valide (ex: nom@exemple.com)"
+          minlength="5"
+          maxlength="100"
           required
         />
       </div>
     </div>
     <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Type</label>
+      <label for="idType">Type</label>
       <select
         class="form-control form-control-lg"
         id="idType"
         name="idType"
         [(ngModel)]="newIdType"
+        required
       >
         <option value="" disabled selected>--Select Type--</option>
         @for(type of types; track type.idType){

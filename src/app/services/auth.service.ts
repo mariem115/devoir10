@@ -18,6 +18,8 @@ export class AuthService {
   constructor(private router: Router) {
     // Initialize with a default admin user if no users exist
     this.initializeDefaultUsers();
+    // Load user on service initialization
+    this.loadToken();
   }
 
   private initializeDefaultUsers() {
@@ -110,6 +112,12 @@ export class AuthService {
   }
 
   isAdmin(): Boolean {
+    // First check if user is logged in
+    if (!this.isloggedIn) {
+      return false;
+    }
+
+    // Then check roles
     if (!this.roles) {
       const currentUser = this.getCurrentUser();
       return currentUser?.role === 'ADMIN';

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { voyage } from '../model/voyage.model';
 import { VoyagesService } from '../service/voyage.service';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-recherche-par-nom',
@@ -16,11 +17,16 @@ export class RechercheParNom implements OnInit {
   destinations!: string[];
   selectedDestination!: string;
 
-  constructor(private voyagesService: VoyagesService) {}
+  constructor(private voyagesService: VoyagesService, public authService: AuthService) {}
 
   ngOnInit(): void {
     this.destinations = this.voyagesService.listeDestinations();
     this.voyages = [];
+
+    // Debug log
+    console.log('User logged in:', this.authService.isloggedIn);
+    console.log('Is admin:', this.authService.isAdmin());
+    console.log('Current user:', this.authService.getCurrentUser());
   }
 
   onChange() {
@@ -29,6 +35,21 @@ export class RechercheParNom implements OnInit {
   }
 
   supprimervoyage(v: voyage) {
+    console.log('Delete attempt - Logged in:', this.authService.isloggedIn);
+    console.log('Delete attempt - Is admin:', this.authService.isAdmin());
+
+    // Check if user is logged in
+    if (!this.authService.isloggedIn) {
+      alert('Vous devez être connecté pour supprimer un voyage.');
+      return;
+    }
+
+    // Check if user is admin
+    if (!this.authService.isAdmin()) {
+      alert('Accès refusé! Seuls les administrateurs peuvent supprimer des voyages.');
+      return;
+    }
+
     let conf = confirm('Etes-vous sûr ?');
     if (conf) {
       this.voyagesService.supprimervoyage(v);

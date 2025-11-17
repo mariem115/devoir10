@@ -5,6 +5,7 @@ import { VoyagesService } from '../service/voyage.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { type } from '../model/type.model';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-update-voyage',
@@ -22,10 +23,18 @@ export class UpdateVoyage implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     private router: Router,
-    private voyageService: VoyagesService
+    private voyageService: VoyagesService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
+    // Check if user is admin
+    if (!this.authService.isAdmin()) {
+      alert('Accès refusé! Seuls les administrateurs peuvent modifier des voyages.');
+      this.router.navigate(['/voyages']);
+      return;
+    }
+
     this.types = this.voyageService.listetype();
     this.currentvoyage = this.voyageService.consultervoyage(
       this.activatedRoute.snapshot.params['id']
@@ -34,6 +43,12 @@ export class UpdateVoyage implements OnInit {
   }
 
   updatevoyage() {
+    // Check admin access before updating
+    if (!this.authService.isAdmin()) {
+      alert('Accès refusé! Seuls les administrateurs peuvent modifier des voyages.');
+      return;
+    }
+
     this.currentvoyage.type = this.voyageService.consultertype(this.updatedTypeId);
     this.voyageService.updatevoyage(this.currentvoyage);
 

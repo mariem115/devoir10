@@ -50,12 +50,18 @@
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
-            [username]
+            {{ authService.isloggedIn ? authService.loggedUser : '[username]' }}
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            @if (!authService.isloggedIn) {
             <li><a class="dropdown-item" routerLink="/login">Login</a></li>
-            <li><a class="dropdown-item" href="#">Logout</a></li>
+            <li><a class="dropdown-item" routerLink="/register">Register</a></li>
+            } @else {
+            <li>
+              <a class="dropdown-item" (click)="onLogout()" style="cursor: pointer">Logout</a>
+            </li>
             <li><a class="dropdown-item" href="#">Profile</a></li>
+            }
           </ul>
         </li>
       </ul>

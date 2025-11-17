@@ -5,5 +5,6 @@ export class voyage {
   prix?: number;
   dateDepart?: Date;
   dateRetour?: Date;
+  email?: string;
   type!: type;
 }

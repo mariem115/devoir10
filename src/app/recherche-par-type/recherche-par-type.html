@@ -25,8 +25,10 @@
           <th>Prix</th>
           <th>Date Départ</th>
           <th>Date Retour</th>
+          @if (authService.isAdmin()) {
           <th>Supprimer</th>
           <th>Modifier</th>
+          }
         </tr>
         } @for (voyage of voyages; track voyage.idvoyage ;let index=$index) {
         <tbody>
@@ -38,6 +40,7 @@
             <td>{{ voyage.dateDepart | date : 'dd/MM/yyyy' }}</td>
             <td>{{ voyage.dateRetour | date : 'dd/MM/yyyy' }}</td>
 
+            @if (authService.isAdmin()) {
             <td><a class="btn btn-danger" (click)="supprimervoyage(voyage)">Supprimer</a></td>
             <td>
               <a
@@ -47,6 +50,7 @@
                 >Modifier</a
               >
             </td>
+            }
           </tr>
         </tbody>
         } @empty {

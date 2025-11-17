@@ -9,6 +9,10 @@
           <th>Date Départ</th>
           <th>Date Retour</th>
           <th>Type</th>
+          @if (authService.isAdmin()) {
+          <th>Supprimer</th>
+          <th>Modifier</th>
+          }
         </tr>
         @for (voyage of voyages; track voyage.idvoyage) {
 
@@ -24,14 +28,14 @@
             <td>{{ voyage.type.nomType }}</td>
             } @else {
             <td>'PAS DE TYPE'</td>
-            }
-
+            } @if (authService.isAdmin()) {
             <td><a class="btn btn-danger" (click)="supprimervoyage(voyage)">Supprimer</a></td>
             <td>
               <a class="btn btn-success" [routerLink]="['/updatevoyage', voyage.idvoyage]"
                 >Modifier</a
               >
             </td>
+            }
           </tr>
         </tbody>
         }

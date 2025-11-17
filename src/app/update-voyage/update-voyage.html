@@ -7,12 +7,14 @@
       <label for="idvoyage">ID Voyage</label>
       <input
         readonly
-        type="text"
+        type="number"
         [(ngModel)]="currentvoyage.idvoyage"
         name="idvoyage"
         id="idvoyage"
         class="form-control"
         placeholder="ID du voyage"
+        min="1"
+        max="9999"
       />
     </div>
 
@@ -25,6 +27,11 @@
         id="destination"
         class="form-control"
         placeholder="Entrez la destination"
+        minlength="3"
+        maxlength="50"
+        pattern="[A-Za-zÀ-ÿ\s,.-]+"
+        title="La destination doit contenir uniquement des lettres, espaces, virgules, points et tirets"
+        required
       />
     </div>
 
@@ -37,6 +44,11 @@
         id="prix"
         class="form-control"
         placeholder="Prix en €"
+        min="1"
+        max="50000"
+        step="0.01"
+        title="Le prix doit être entre 1€ et 50,000€"
+        required
       />
     </div>
 
@@ -50,6 +62,7 @@
         id="dateDepart"
         class="form-control"
         placeholder="Date de départ"
+        required
       />
     </div>
     <div class="col-sm-4 col-md-4 col-lg-4">
@@ -62,6 +75,24 @@
         id="dateRetour"
         class="form-control"
         placeholder="Date de retour"
+        required
+      />
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        [(ngModel)]="currentvoyage.email"
+        name="email"
+        id="email"
+        class="form-control"
+        placeholder="Entrez votre email"
+        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+        title="Veuillez entrer une adresse email valide (ex: nom@exemple.com)"
+        minlength="5"
+        maxlength="100"
+        required
       />
     </div>
 
@@ -72,18 +103,12 @@
         id="idType"
         name="idType"
         [(ngModel)]="updatedTypeId"
+        required
       >
         @for(type of types; track type.idType) {
         <option [value]="type.idType">{{ type.nomType }}</option>
         }
       </select>
-
-      <!-- <select class="form-control form-control-lg" id="idCat" name="idCat"   
-                    [(ngModel)]="updatedCatId">        
-                      <option *ngFor="let cat of categories" [value]="cat.idCat" >   
-                                   {{cat.nomCat}}
-                      </option>
-               </select>    -->
     </div>
 
     <div class="mt-2">

@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { type } from '../model/type.model';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-recherche-par-type',
@@ -16,17 +17,31 @@ export class RechercheParType implements OnInit {
   voyages!: voyage[];
   types!: type[];
   IdType!: number;
-  constructor(private voyagesService: VoyagesService) {}
+
+  constructor(private voyagesService: VoyagesService, public authService: AuthService) {}
+
   ngOnInit(): void {
     this.types = this.voyagesService.listetype();
     this.voyages = [];
   }
+
   onChange() {
     console.log('IdType selected:', this.IdType);
     this.voyages = this.voyagesService.rechercherParType(Number(this.IdType));
   }
+
   supprimervoyage(v: voyage) {
-    //console.log(p);
+    // Check if user is admin
+    if (!this.authService.isloggedIn) {
+      alert('Vous devez être connecté pour supprimer un voyage.');
+      return;
+    }
+
+    if (!this.authService.isAdmin()) {
+      alert('Accès refusé! Seuls les administrateurs peuvent supprimer des voyages.');
+      return;
+    }
+
     let conf = confirm('Etes-vous sûr ?');
     if (conf) {
       this.voyagesService.supprimervoyage(v);
