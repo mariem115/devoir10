@@ -93,6 +93,20 @@ export class VoyagesService {
   consultertype(id: number): type {
     return this.types.find((type) => type.idType == id)!;
   }
+
+  ajouterType(t: type) {
+    const newId = Math.max(...this.types.map((type) => type.idType), 0) + 1;
+    t.idType = newId;
+    this.types.push(t);
+  }
+
+  updateType(t: type) {
+    const index = this.types.findIndex((type) => type.idType === t.idType);
+    if (index > -1) {
+      this.types[index] = t;
+    }
+  }
+
   rechercherParType(IdType: number): voyage[] {
     this.voyagesRecherche = [];
     this.voyages.forEach((cur, index) => {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+  import { Component, OnInit } from '@angular/core';
 import { voyage } from '../model/voyage.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VoyagesService } from '../service/voyage.service';

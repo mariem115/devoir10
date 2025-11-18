@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <app-update-type
+      [type]="updatedType"
+      [ajout]="ajout"
+      (typeUpdated)="typeUpdated($event)"
+    ></app-update-type>
+  </div>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom Type</th>
+            <th>Editer</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cat of types; track cat.idType) {
+          <tr>
+            <td>{{ cat.idType }}</td>
+            <td>{{ cat.nomType }}</td>
+            <td>
+              <button class="btn btn-success" (click)="updateTyp(cat)">Editer</button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
